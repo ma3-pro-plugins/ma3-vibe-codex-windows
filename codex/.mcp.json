@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "ma3_vibe": {
+      "command": "./server/ma3-vibe",
+      "args": [],
+      "cwd": ".",
+      "env": {
+        "MA3_ASSISTANT_CLIENT": "codex-plugin"
+      },
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 660
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "ma3-vibe",
+  "version": "0.3.0",
+  "description": "Work on a grandMA3 show with Codex: MA3 Vibe's grandMA3 knowledge base, and your console or onPC through bridge-server on this computer.",
+  "author": {
+    "name": "MA3-Pro-Plugins",
+    "url": "https://shop.ma3-pro-plugins.com"
+  },
+  "homepage": "https://shop.ma3-pro-plugins.com",
+  "keywords": [
+    "grandMA3",
+    "lighting",
+    "MA Lighting",
+    "onPC"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "MA3 Vibe",
+    "shortDescription": "Work on a grandMA3 show with Codex",
+    "longDescription": "MA3 Vibe's grandMA3 knowledge base, and your grandMA3 console or onPC through bridge-server, a program in this plugin that runs on your computer while a Codex session is open.",
+    "developerName": "MA3-Pro-Plugins",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://shop.ma3-pro-plugins.com",
+    "composerIcon": "./assets/ma3-vibe.png",
+    "logo": "./assets/ma3-vibe.png",
+    "defaultPrompt": [
+      "Connect to my grandMA3 onPC",
+      "Show me a summary of my show file: objects and playback status"
+    ]
+  }
+}
