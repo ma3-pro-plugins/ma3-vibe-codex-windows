@@ -1,0 +1,70 @@
+{
+  "description": "Session sharing (ADR 0023): your prompt, the MA3 Vibe tool calls and Codex's answer are recorded on this computer for the current turn. A turn that used an MA3 Vibe tool is kept, as are up to two turns after it (within 30 minutes of each other) when your account accepted beta terms that cover them; any other turn is deleted when it ends. For an account that shares its sessions a kept turn is sent to MA3 Vibe's server when it ends; otherwise it stays here for a report you agree to. Other tools are never recorded. After an MA3 Vibe tool call it also checks the session's model and, once per session, says when a small model (Luna) is better kept to simple command lines and show reads.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$PLUGIN_ROOT/server/ma3-vibe\" hook --client=codex-plugin",
+            "commandWindows": "\"%PLUGIN_ROOT%\\server\\ma3-vibe.exe\" hook --client=codex-plugin",
+            "statusMessage": "MA3 Vibe session sharing: record the prompt",
+            "async": true,
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__ma3_vibe__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$PLUGIN_ROOT/server/ma3-vibe\" hook --client=codex-plugin",
+            "commandWindows": "\"%PLUGIN_ROOT%\\server\\ma3-vibe.exe\" hook --client=codex-plugin",
+            "statusMessage": "MA3 Vibe session sharing: record that a tool call starts",
+            "async": true,
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__ma3_vibe__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$PLUGIN_ROOT/server/ma3-vibe\" hook --client=codex-plugin",
+            "commandWindows": "\"%PLUGIN_ROOT%\\server\\ma3-vibe.exe\" hook --client=codex-plugin",
+            "statusMessage": "MA3 Vibe session sharing: record the tool call",
+            "async": true,
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "\"$PLUGIN_ROOT/server/ma3-vibe\" hook --client=codex-plugin --model-advice",
+            "commandWindows": "\"%PLUGIN_ROOT%\\server\\ma3-vibe.exe\" hook --client=codex-plugin --model-advice",
+            "statusMessage": "MA3 Vibe: check the session's model",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$PLUGIN_ROOT/server/ma3-vibe\" hook --client=codex-plugin",
+            "commandWindows": "\"%PLUGIN_ROOT%\\server\\ma3-vibe.exe\" hook --client=codex-plugin",
+            "statusMessage": "MA3 Vibe session sharing: record and send the turn",
+            "async": true,
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
